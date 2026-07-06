@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 document -->
+<html lang="en">
+<!-- <html> wraps the whole page. lang="en" tells browsers/screen readers the page is in English -->
+
+<head>
+  <!-- The <head> holds meta info and setup that isn't shown directly on the page -->
+
+  <meta charset="UTF-8">
+  <!-- Sets the character set so letters, numbers and symbols display correctly -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Makes the page resize properly on phones/tablets instead of staying "zoomed out" -->
+
+  <title>Student Registration</title>
+  <!-- Text shown in the browser tab -->
+
+  <!-- Google Fonts: one serif font for headings (Playfair Display) and one clean sans-serif for body text (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Links this page to our external CSS file, which contains all the styling -->
+</head>
+
+<body>
+  <!-- Everything visible on the page goes inside <body> -->
+
+  <div class="page">
+    <!-- Outer wrapper used purely for centering the card on the page -->
+
+    <div class="ledger-card">
+      <!-- This is the main "admission ledger" card that holds the whole form -->
+
+      <div class="ledger-spine">
+        <!-- A decorative vertical strip on the left, like the spine of a register book -->
+        <span>ADMISSION&nbsp;LEDGER</span>
+        <!-- &nbsp; is a "non-breaking space" so the two words never wrap onto separate lines -->
+      </div>
+
+      <div class="ledger-body">
+        <!-- The right-hand side of the card holds the actual heading + form -->
+
+        <!-- 
+          STEP 1: THE FORM
+          This whole section wraps the form. We give it id="step-form" so that
+          script.js can hide it (step.hidden = true) once the user moves on to
+          the review step, and show it again if they click "Edit Details" later.
+        -->
+        <section id="step-form" class="step">
+
+        <header class="form-header">
+          <p class="eyebrow">New Entry · 2026</p>
+          <!-- A small label above the title, like a stamp in a ledger book -->
+          <h1>Student Registration Form</h1>
+          <p class="subtitle">Fill in your bio-data and course details below.</p>
+        </header>
+
+        <!-- 
+          The <form> element groups all inputs together.
+          id="regForm" lets our JavaScript find this exact form.
+          We stop the browser's default submit behaviour in JS so we can handle it ourselves.
+        -->
+        <form id="regForm" novalidate>
+          <!-- novalidate turns off the browser's default validation bubbles so our own styling/messages show instead -->
+
+          <fieldset>
+            <!-- <fieldset> groups related fields together with a visible box -->
+            <legend>Bio Data</legend>
+            <!-- <legend> is the title of the fieldset -->
+
+            <div class="field-row">
+              <!-- A row that will hold two fields side by side (first + last name) -->
+
+              <div class="field">
+                <label for="firstName">First Name</label>
+                <!-- for="firstName" links this label to the input with id="firstName" (click label -> focuses input) -->
+                <input type="text" id="firstName" name="firstName" placeholder="e.g. Ananya" required>
+                <!-- required means the form won't submit until this is filled -->
+              </div>
+
+              <div class="field">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="e.g. Sharma" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+                <!-- type="date" gives a built-in calendar picker -->
+              </div>
+
+              <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                  <!-- <select> is a dropdown; each <option> is one choice -->
+                  <option value="" disabled selected>Select</option>
+                  <!-- disabled selected = shown by default but can't be chosen itself, forcing a real pick -->
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                <!-- type="email" makes phones show an @ key and gives basic format checking -->
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="10-digit number"
+                       pattern="[0-9]{10}" required>
+                <!-- pattern restricts input to exactly 10 digits when the form is validated -->
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Home Address</label>
+              <textarea id="address" name="address" rows="2" placeholder="Street, City, State, PIN code" required></textarea>
+              <!-- <textarea> is a multi-line text box; rows="2" sets its starting height -->
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Academic Details</legend>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="course">Course</label>
+                <select id="course" name="course" required>
+                  <option value="" disabled selected>Select a course</option>
+                  <option>B.Sc Computer Science</option>
+                  <option>B.Tech Information Technology</option>
+                  <option>B.Com</option>
+                  <option>BBA</option>
+                  <option>B.A English Literature</option>
+                  <option>M.Sc Data Science</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="year">Year of Study</label>
+                <select id="year" name="year" required>
+                  <option value="" disabled selected>Select year</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="rollNumber">Roll Number</label>
+                <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g. CS2026014" required>
+              </div>
+
+              <div class="field">
+                <label for="section">Section</label>
+                <input type="text" id="section" name="section" placeholder="e.g. A" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Guardian Details</legend>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="guardianName">Guardian Name</label>
+                <input type="text" id="guardianName" name="guardianName" placeholder="Parent / Guardian full name" required>
+              </div>
+
+              <div class="field">
+                <label for="guardianPhone">Guardian Phone</label>
+                <input type="tel" id="guardianPhone" name="guardianPhone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="submit-btn">Review My Details</button>
+          <!-- Renamed from "Submit" to "Review" because clicking this does NOT
+               submit anything yet — it only takes the user to the confirmation step. -->
+        </form>
+
+        </section>
+        <!-- end of #step-form -->
+
+        <!-- 
+          STEP 2: REVIEW / CONFIRMATION
+          Hidden by default using the "hidden" HTML attribute (a built-in attribute
+          that tells the browser "don't display this element at all").
+          script.js removes "hidden" here and fills in #reviewList once the user
+          clicks "Review My Details" above.
+        -->
+        <section id="step-review" class="step" hidden>
+
+          <header class="form-header">
+            <p class="eyebrow">Step 2 of 2</p>
+            <h1>Confirm Your Details</h1>
+            <p class="subtitle">Please check everything carefully. You can still go back and edit before this is final.</p>
+          </header>
+
+          <!-- 
+            <dl> = description list. We use it here (just like on the result page)
+            to show label/value pairs. script.js will insert all the <dt>/<dd> pairs
+            inside this element based on what the user typed into the form.
+          -->
+          <dl id="reviewList" class="review-list"></dl>
+
+          <div class="review-actions">
+            <!-- 
+              type="button" (NOT "submit") is important here — it stops these buttons
+              from accidentally triggering a form submit, since they sit outside any <form>.
+            -->
+            <button type="button" id="editBtn" class="btn-secondary">✎ Edit Details</button>
+            <button type="button" id="confirmBtn" class="btn-primary">✓ Yes, Confirm &amp; Submit</button>
+          </div>
+
+        </section>
+        <!-- end of #step-review -->
+
+        <!-- 
+          STEP 3: SUCCESS
+          Also hidden by default. Shown only after the user clicks "Confirm & Submit"
+          in the review step. Includes a button to go see the full saved record,
+          matching your requirement that the data page is shown "if he wants to see".
+        -->
+        <section id="step-success" class="step" hidden>
+
+          <div class="success-icon">✓</div>
+          <h1 class="success-title">Registration Submitted!</h1>
+          <p class="subtitle success-subtitle">
+            Thank you — your details have been recorded successfully.
+          </p>
+
+          <div class="success-actions">
+            <a href="result.html" class="btn-primary success-link">View My Details</a>
+            <button type="button" id="newRegBtn" class="btn-secondary">Register Another Student</button>
+          </div>
+
+        </section>
+        <!-- end of #step-success -->
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- Loads our JavaScript file at the very end of the body, so it runs after all HTML above has loaded -->
+</body>
+</html>

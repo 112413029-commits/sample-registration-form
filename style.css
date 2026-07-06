@@ -1,0 +1,352 @@
+/* ===== CSS VARIABLES =====
+   :root means "the whole document". Storing colors/fonts here means
+   we can reuse them everywhere with var(--name) and change them in one place. */
+:root {
+  --navy: #1c2b4a;        /* deep ink navy - used for headings and the spine */
+  --parchment: #f6f1e4;   /* warm cream - the page background, like old paper */
+  --card: #fffdf7;        /* slightly whiter cream for the form card itself */
+  --gold: #b8863f;        /* brass/gold accent - buttons, borders, highlights */
+  --ink: #2a2a28;         /* near-black text color, softer than pure #000 */
+  --muted: #6b6459;       /* muted brown-grey for secondary text */
+  --line: #e2d9c4;        /* light divider line color */
+}
+
+/* ===== RESET =====
+   Browsers add their own default margins/padding to elements.
+   This rule removes those so our own spacing is predictable. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* box-sizing: border-box means padding/border are included INSIDE an element's
+     declared width, instead of adding extra width on top of it. */
+}
+
+body {
+  font-family: 'Inter', sans-serif;   /* default body font */
+  background: var(--parchment);       /* page background color */
+  color: var(--ink);                  /* default text color */
+  line-height: 1.5;                   /* space between lines of text, for readability */
+}
+
+.page {
+  min-height: 100vh;        /* at least the full height of the browser window */
+  display: flex;            /* flexbox lets us center content easily */
+  align-items: center;      /* center vertically */
+  justify-content: center;  /* center horizontally */
+  padding: 40px 16px;       /* breathing room on small screens */
+}
+
+/* ===== LEDGER CARD ===== */
+.ledger-card {
+  display: flex;                     /* places spine + body side by side */
+  width: 100%;
+  max-width: 760px;                  /* card never grows wider than this */
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;                  /* keeps the spine's corners rounded with the card */
+  box-shadow: 0 20px 50px rgba(28, 43, 74, 0.18); /* soft shadow for depth */
+  border: 1px solid var(--line);
+}
+
+.ledger-spine {
+  writing-mode: vertical-rl;   /* rotates text to read top-to-bottom, like a book spine */
+  transform: rotate(180deg);   /* flips it so it reads bottom-to-top (nicer for spines) */
+  background: var(--navy);
+  color: var(--parchment);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 10px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 3px;          /* spreads the letters out, feels stamped/official */
+  font-size: 14px;
+  flex-shrink: 0;                /* stops the spine from shrinking when the form is tall */
+}
+
+.ledger-body {
+  padding: 40px 44px;
+  flex: 1;              /* takes up all remaining space next to the spine */
+  min-width: 0;         /* allows content to shrink properly inside flexbox */
+}
+
+/* ===== HEADER TEXT ===== */
+.form-header {
+  margin-bottom: 28px;
+  border-bottom: 2px dashed var(--line);  /* dashed rule = perforated ledger-page feel */
+  padding-bottom: 20px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== FIELDSETS ===== */
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+legend {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0 8px;
+  font-size: 15px;
+}
+
+/* ===== FIELD LAYOUT =====
+   .field-row uses flexbox to place two fields side by side.
+   On narrow screens (see media query below) they stack vertically instead. */
+.field-row {
+  display: flex;
+  gap: 16px;             /* space between the two fields in a row */
+  margin-bottom: 16px;
+}
+
+.field-row .field {
+  flex: 1;               /* each field takes equal width inside the row */
+  margin-bottom: 0;      /* row already has its own bottom margin */
+}
+
+.field {
+  display: flex;
+  flex-direction: column; /* stacks label above input */
+  margin-bottom: 16px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+/* ===== INPUTS =====
+   This selector applies the same base style to every kind of input,
+   the dropdown, and the textarea, so we don't repeat rules three times. */
+input, select, textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;                 /* removes the browser's default focus outline... */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ...because we replace it with our own nicer focus style here.
+   :focus applies only while the user is actively in that field. */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 134, 63, 0.18);
+}
+
+textarea {
+  resize: vertical;   /* lets the user drag to make it taller, but not wider */
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--navy);
+  color: var(--parchment);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;                 /* shows a hand cursor to signal it's clickable */
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+  background: #14203a;   /* slightly darker navy on hover, for feedback */
+}
+
+.submit-btn:active {
+  transform: scale(0.99); /* tiny press-down effect when clicked */
+}
+
+/* =====================================================
+   STEP SECTIONS (Form / Review / Success)
+   The [hidden] attribute is set/removed by script.js. Browsers already apply
+   display:none to [hidden] by default, but we restate it here so it can't be
+   overridden accidentally by another CSS rule with higher priority. */
+.step[hidden] {
+  display: none;
+}
+
+/* ===== STEP 2: REVIEW SCREEN ===== */
+.review-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* label column + value column */
+  row-gap: 14px;
+  column-gap: 12px;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: #faf6ec;              /* faint tint so the review box stands out from the page */
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+/* <dt> = the field name (e.g. "Email Address") */
+.review-list dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  align-self: start;
+}
+
+/* <dd> = the value the student typed in (e.g. "ananya@email.com") */
+.review-list dd {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+  word-break: break-word;   /* prevents long emails/addresses from overflowing the grid cell */
+}
+
+.review-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Shared base look for both review-step buttons; specific colors are set below */
+.btn-primary, .btn-secondary {
+  flex: 1;                 /* both buttons share the row equally */
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  text-decoration: none;   /* in case this class is ever put on an <a>, like on the success screen */
+  display: inline-block;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: var(--parchment);
+}
+
+.btn-primary:hover {
+  background: #14203a;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+.btn-secondary:hover {
+  background: rgba(28, 43, 74, 0.06);
+}
+
+.btn-primary:active, .btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* ===== STEP 3: SUCCESS SCREEN ===== */
+#step-success {
+  text-align: center;      /* centers the icon, heading, text and buttons */
+  padding: 20px 0 4px;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;               /* auto left/right margin centers a fixed-width block */
+  border-radius: 50%;
+  background: #eaf5ec;
+  color: #2f7d46;                    /* a calm green to signal success */
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.success-subtitle {
+  margin-bottom: 26px;
+}
+
+.success-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.success-link {
+  flex: 1;
+}
+
+/* ===== RESPONSIVE =====
+   @media applies the rules inside it only when the screen is 560px wide or less
+   (typical phones). We stack the two-column rows into a single column. */
+@media (max-width: 560px) {
+  .ledger-card {
+    flex-direction: column;   /* stack spine on top, body below, instead of side by side */
+  }
+
+  .ledger-spine {
+    writing-mode: horizontal-tb;  /* switch spine text back to normal horizontal reading */
+    transform: none;
+    padding: 12px;
+    letter-spacing: 2px;
+  }
+
+  .field-row {
+    flex-direction: column;   /* first/last name etc. stack instead of sitting side by side */
+    gap: 0;
+  }
+
+  .ledger-body {
+    padding: 28px 20px;
+  }
+
+  .review-list {
+    grid-template-columns: 1fr;   /* stack label above value instead of side-by-side columns */
+  }
+
+  .review-actions, .success-actions {
+    flex-direction: column;       /* stack the two buttons instead of placing them side by side */
+  }
+}

@@ -1,0 +1,231 @@
+/* This page intentionally uses a DIFFERENT palette and layout style than style.css,
+   so the form (warm ledger look) and the result (cool digital ID-card look) feel distinct. */
+
+:root {
+  --teal-deep: #0f3d3e;     /* dark teal used for the page background gradient */
+  --teal: #14595b;          /* mid teal used for bands/accents */
+  --mint: #7fd8c4;          /* bright mint - the accent color on this page */
+  --ink: #10221f;           /* near-black text on light areas */
+  --muted: #5c6f6b;         /* muted grey-green for secondary text */
+  --card-bg: #ffffff;
+  --line: #e4efec;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  /* A diagonal gradient background instead of the flat cream from the form page */
+  background: linear-gradient(160deg, var(--teal-deep), var(--teal) 70%);
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ===== ID CARD ===== */
+.id-card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;                              /* keeps children inside the rounded corners */
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);    /* strong shadow so it "lifts" off the gradient */
+}
+
+/* Top colored strip, like the stripe on a real ID/access card */
+.id-card__band {
+  background: var(--teal-deep);
+  color: var(--mint);
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;   /* pushes brand text left, status text right */
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.id-card__status {
+  background: rgba(127, 216, 196, 0.15);
+  padding: 3px 10px;
+  border-radius: 999px;   /* very large radius = fully rounded pill shape */
+}
+
+/* Photo + name block */
+.id-card__main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.id-card__avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;                 /* never lets the circle get squashed by flexbox */
+  border-radius: 50%;             /* turns the square div into a perfect circle */
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.id-card__identity h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.id-card__course {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.id-card__roll {
+  font-family: 'JetBrains Mono', monospace;   /* monospace = looks like an official printed ID number */
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== INFO GRID =====
+   grid-template-columns lets us define 3 equal columns for desktop,
+   and the media query at the bottom collapses this to 1 column on phones. */
+.id-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 equal-width columns */
+  gap: 0;
+}
+
+.id-card__section {
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);   /* vertical divider between columns */
+}
+
+.id-card__section:last-child {
+  border-right: none;   /* the final column doesn't need a divider on its right edge */
+}
+
+.id-card__section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--mint);
+  background: var(--teal-deep);
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+/* <dl> (description list) pairs a term <dt> with a description <dd>.
+   We display them as a simple stacked label/value layout. */
+.id-card__section dl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.id-card__section dt {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.id-card__section dd {
+  font-size: 13.5px;
+  font-weight: 500;
+  word-break: break-word;   /* long emails/addresses wrap instead of overflowing the card */
+}
+
+/* ===== FOOTER ===== */
+.id-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #f5faf9;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.id-card__link {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;   /* removes the default underline on links */
+}
+
+.id-card__link:hover {
+  text-decoration: underline;   /* underline reappears only on hover, as a hint it's clickable */
+}
+
+/* ===== EMPTY STATE (shown if someone opens result.html with no saved data) ===== */
+.empty-state {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 420px;
+}
+
+.empty-state h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.back-link {
+  display: inline-block;
+  background: var(--teal-deep);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .id-card__grid {
+    grid-template-columns: 1fr;   /* stack the 3 info sections vertically on small screens */
+  }
+
+  .id-card__section {
+    border-right: none;
+    border-bottom: 1px solid var(--line);   /* horizontal dividers instead of vertical ones */
+  }
+
+  .id-card__section:last-child {
+    border-bottom: none;
+  }
+
+  .id-card__main {
+    flex-direction: column;   /* stack avatar above name instead of side by side */
+    text-align: center;
+  }
+}

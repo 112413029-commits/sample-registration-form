@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful</title>
+
+  <!-- Same Google Fonts import as the form page, so headings stay consistent,
+       but this page's LAYOUT and COLORS come from a completely different CSS file (result.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="result.css">
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- This whole card is built and filled in by JavaScript (see result.js),
+         because the data doesn't exist until we read it from localStorage.
+         Right now it's empty; script.js/result.js will insert the ID card into #cardMount. -->
+    <div id="cardMount" class="mount"></div>
+
+    <!-- A fallback message shown ONLY if no data was found (e.g. someone opens
+         this page directly without filling the form first). Hidden by default. -->
+    <div id="emptyState" class="empty-state" hidden>
+      <h2>No registration found</h2>
+      <p>We couldn't find any submitted details. Please fill out the form first.</p>
+      <a href="index.html" class="back-link">Go to Registration Form</a>
+    </div>
+
+  </div>
+
+  <script src="result.js"></script>
+</body>
+</html>
